@@ -1,4 +1,6 @@
-### Seafile + OnlyOffice (НЕАКТУАЛЬНО)
+Была выбрана связка Nextcloud + OnlyOffice, соответствующая инструкция перенесена из общего readme:
+
+### Seafile + OnlyOffice
 
 1. Перейти в директорию развертывания:
    ```bash
