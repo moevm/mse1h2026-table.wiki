@@ -71,7 +71,7 @@
    Ищите ошибки вида `Failed to exchange code for token`.
 
 ### Создание и отправка формы
-Настройка и заполнение формы в [демо ролике](https://github.com/moevm/mse1h2026-table/blob/reports/docs/forms-prototype.mp4) 
+Настройку и заполнение формы можно посмотреть в [демо ролике](https://github.com/moevm/mse1h2026-table/blob/reports/docs/forms-prototype.mp4) 
 
 После настройки Windmill, данные из формы попадают в систему следующим образом:
 1. В разделе "Формы" Nextcloud создайте новую или выберите существующую форму и добавьте в нее необходимые вопросы.
