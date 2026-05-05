@@ -1,4 +1,15 @@
-# Интеграция Nextcloud Forms → Windmill
+# **НЕАКТУАЛЬНО.** Интеграция Nextcloud Forms -> Windmill
+
+> ⚠️Windmill убран из стека. Связка форм с таблицами теперь
+> работает через сервис `cron-worker` (см. `deploy/cron-worker.sh` и
+> `deploy/docker-compose.yml` -> service `cron-worker`), который изнутри
+> compose-сети периодически вызывает `occ background-job:execute` для джобы
+> `OCA\Forms\BackgroundJob\SyncSubmissionsWithLinkedFileJob`. Никакой
+> отдельной OAuth-связки с внешним workflow-движком больше не нужно -
+> в формах достаточно нажать «Создать электронную таблицу» во вкладке
+> «Результаты», и связь будет жить внутри Nextcloud.
+>
+---
 
 После запуска стека в `deploy/docker-compose.yml` автоматически поднимаются сервисы:
 - `windmill-db` — PostgreSQL для Windmill
@@ -15,7 +26,7 @@
 
    ![Вход в Windmill](images/image1.png)
 
-3. Перейдите в `Settings → Workspace → Native Triggers`.
+3. Перейдите в `Settings -> Workspace -> Native Triggers`.
 
    ![Настройки 1](images/image2.png)
    ![Настройки 2](images/image3.png)
@@ -57,9 +68,9 @@
 
 ## Проверка интеграции
 
-1. Откройте `Settings → Workspace → Native Triggers → Nextcloud` — статус должен быть `Connected`.
+1. Откройте `Settings -> Workspace -> Native Triggers -> Nextcloud` — статус должен быть `Connected`.
 
-2. Создайте тестовый flow: `New Flow → Triggers → + → Nextcloud`. В списке событий не должно быть ошибки `No events available`.
+2. Создайте тестовый flow: `New Flow -> Triggers -> + -> Nextcloud`. В списке событий не должно быть ошибки `No events available`.
 
 3. Отправьте тестовый ответ в Nextcloud Forms и убедитесь, что у flow появился новый `Run`.
 
